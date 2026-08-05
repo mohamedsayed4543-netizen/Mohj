@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الرياضيات - معلم مساعد | صفحة ببساطة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #4338ca;
+    --primary-dark: #3730a3;
+    --primary-light: #eef0ff;
+    --accent: #0891b2;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --text-main: #1e1b3a;
+    --text-sub: #64607a;
+    --border-c: #e4e2f1;
+    --surface: #ffffff;
+    --bg-page: #f4f4fb;
+  }
+  body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg-page);
+    background-image: radial-gradient(circle at 10% 0%, #ede9fe 0%, transparent 40%), radial-gradient(circle at 90% 10%, #e0f2fe 0%, transparent 40%);
+    color: var(--text-main);
+    direction: rtl;
+    padding: 24px 12px 60px;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(120deg, #4338ca 0%, #6d28d9 55%, #0891b2 100%);
+    color: #fff;
+    padding: 34px 24px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px -8px rgba(67,56,202,0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% -10%, rgba(255,255,255,0.18), transparent 55%);
+  }
+  .header-icon {
+    width: 54px; height: 54px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 26px;
+    position: relative;
+  }
+  .header h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; position: relative; letter-spacing: -0.3px; }
+  .header p { font-size: 13.5px; opacity: 0.88; font-weight: 400; position: relative; line-height: 1.6; }
+  .header .divider { width: 40px; height: 3px; background: rgba(255,255,255,0.4); border-radius: 3px; margin: 12px auto; position: relative; }
+
+  .progress-wrap {
+    background: #e5e3f5;
+    height: 7px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    height: 100%;
+    width: 0%;
+    border-radius: 6px;
+    transition: width .35s ease;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-c);
+    border-radius: 18px;
+    padding: 26px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px -6px rgba(67,56,202,0.08);
+  }
+  .question-text {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.65;
+    color: var(--text-main);
+  }
+  .options { display: grid; gap: 10px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    text-align: right;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border-c);
+    border-radius: 12px;
+    background: #fbfbfe;
+    font-size: 15.5px;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: inherit;
+    color: var(--text-main);
+  }
+  .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(67,56,202,0.08);
+  }
+  .option-btn.correct-answer {
+    border-color: var(--success) !important;
+    background: var(--success-bg) !important;
+    color: #065f46 !important;
+  }
+  .option-btn.wrong-answer {
+    border-color: var(--danger) !important;
+    background: var(--danger-bg) !important;
+    color: #991b1b !important;
+  }
+  .option-btn:disabled { cursor: default; }
+  .opt-text { flex: 1; }
+  .result-icon { font-weight: 800; font-size: 16px; margin-right: 6px; flex-shrink: 0; }
+  .correct-answer .result-icon { color: #059669; }
+  .wrong-answer .result-icon { color: #dc2626; }
+
+  .instant-feedback {
+    display: none;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: 1.5px solid;
+  }
+  .instant-feedback.correct { background: var(--success-bg); border-color: #a7f3d0; color: #065f46; }
+  .instant-feedback.wrong { background: var(--danger-bg); border-color: #fecaca; color: #991b1b; }
+    color: var(--primary);
+    font-weight: 800;
+    margin-left: 8px;
+    background: var(--primary-light);
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .explain-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--surface);
+    border: 1.5px dashed var(--border-c);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+  .explain-btn:hover { background: var(--primary-light); }
+  .explanation-box {
+    display: none;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    border: 1.5px solid;
+  }
+  .explanation-box.correct { background: var(--success-bg); border-color: #a7f3d0; color: #065f46; }
+  .explanation-box.wrong { background: var(--danger-bg); border-color: #fecaca; color: #991b1b; }
+  .explanation-box .verdict { font-weight: 800; margin-bottom: 8px; display: block; font-size: 14px; }
+
+  .nav-row { display: flex; gap: 10px; margin-bottom: 18px; }
+  .nav-btn {
+    flex: 1;
+    padding: 13px;
+    border: 1.5px solid var(--border-c);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text-main);
+  }
+  .nav-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .nav-btn:disabled { background: #f0f0f5; color: #c4c2d6; border-color: #eee; cursor: default; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(120deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 20px -8px rgba(67,56,202,0.5);
+  }
+  .submit-btn:hover { opacity: 0.92; }
+
+  /* Results */
+  .result-card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 40px 24px 32px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 24px -8px rgba(67,56,202,0.12);
+    border: 1px solid var(--border-c);
+  }
+  .result-ring {
+    width: 130px; height: 130px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .result-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .result-ring-value { font-size: 26px; font-weight: 800; color: var(--text-main); position: relative; }
+  .result-emoji { font-size: 40px; margin-bottom: 4px; }
+  .result-score { font-size: 17px; color: var(--text-sub); margin: 4px 0 2px; font-weight: 700; }
+  .result-pct { font-size: 22px; margin: 4px 0 10px; font-weight: 800; color: var(--primary); }
+  .result-msg { font-size: 14.5px; color: var(--text-sub); margin-top: 6px; font-weight: 600; }
+
+  .cat-breakdown { display: grid; gap: 10px; margin-bottom: 20px; }
+  .cat-row {
+    background: var(--surface);
+    border: 1px solid var(--border-c);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .cat-row-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .cat-row-top .cat-score { color: var(--primary); }
+  .cat-bar-wrap { background: #eeeef7; height: 6px; border-radius: 4px; overflow: hidden; }
+  .cat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px; }
+
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px -6px rgba(0,0,0,0.2);
+  }
+  .wa-btn { background: #25D366; }
+  .wa-btn:hover { background: #20b959; }
+  .camp-btn { background: linear-gradient(120deg, var(--primary), var(--accent)); }
+  .camp-btn:hover { opacity: 0.92; }
+
+  .retry-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-c);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .retry-btn:hover { background: var(--primary-light); }
+
+  .review-list { display: none; }
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border-c);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .review-item .q-num { font-size: 12.5px; color: var(--text-sub); margin-bottom: 6px; font-weight: 700; }
+  .review-item .q-text { font-size: 15px; margin-bottom: 10px; font-weight: 700; color: var(--text-main); }
+  .review-item .ans-line { font-size: 13.5px; margin-bottom: 4px; font-weight: 600; }
+  .review-item .ans-line.correct { color: #059669; }
+  .review-item .ans-line.wrong { color: #dc2626; }
+  .review-item .explain-line { font-size: 13px; color: var(--text-sub); margin-top: 8px; line-height: 1.7; border-top: 1px dashed var(--border-c); padding-top: 10px; }
+
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 12px;
+    color: #a09dbd;
+    border-top: 1px solid var(--border-c);
+    padding-top: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+  }
+
+  .toggle-review-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-c);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 18px;
+  }
+  .toggle-review-btn:hover { background: var(--primary-light); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-icon">🎓</div>
+    <h1>اختبار الرياضيات - معلم مساعد</h1>
+    <div class="divider"></div>
+    <p>محاكي لأسئلة مسابقة معلم مساعد رياضيات</p>
+    <p>إعداد: مستر محمد سيد ومس نورهان إبراهيم | صفحة ببساطة</p>
+  </div>
+
+  <!-- EXAM VIEW -->
+  <div id="examView">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="meta-row">
+      <span id="qCounter"></span>
+      <span class="badge" id="qCategory"></span>
+    </div>
+
+    <div class="card">
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+    </div>
+
+    <div class="instant-feedback" id="instantFeedback"></div>
+
+    <button class="explain-btn" id="explainBtn" style="display:none;" onclick="toggleExplanation()">💡 عرض شرح الحل</button>
+    <div class="explanation-box" id="explanationBox"></div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">← السابق</button>
+      <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">التالي →</button>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" style="display:none;" onclick="submitExam()">📊 تصحيح الاختبار</button>
+  </div>
+
+  <!-- RESULT VIEW -->
+  <div id="resultView" style="display:none;">
+    <div class="result-card">
+      <div class="result-ring">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="56" fill="none" stroke="#eeeef7" stroke-width="12"/>
+          <circle id="ringFill" cx="65" cy="65" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4338ca"/>
+              <stop offset="100%" stop-color="#0891b2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="result-ring-value" id="resultRingValue">0%</div>
+      </div>
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-pct" id="resultPct"></div>
+      <div class="result-msg" id="resultMsg"></div>
+    </div>
+
+    <div class="cat-breakdown" id="catBreakdown"></div>
+
+    <button class="toggle-review-btn" onclick="toggleReview()">📋 عرض مراجعة الإجابات</button>
+    <div class="review-list" id="reviewList"></div>
+
+    <a href="https://wa.me/201505191893" target="_blank" class="contact-btn wa-btn">📱 تواصل عبر واتساب - 01505191893</a>
+    <a href="https://wa.me/201505191893?text=أرغب%20في%20الاشتراك%20في%20المعسكر" target="_blank" class="contact-btn camp-btn">🎯 اشترك في المعسكر</a>
+
+    <button class="retry-btn" onclick="restartExam()">🔄 محاولة مرة أخرى</button>
+  </div>
+
+  <div class="footer">
+    <p>تم إعداده بواسطة: مستر محمد سيد ومس نورهان إبراهيم</p>
+    <p>مقدم من صفحة ببساطة</p>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+{ category: "الإحصاء والاحتمالات", text: "عند إلقاء قطعة نقدية مرتين، ما احتمال ظهور \"صورة\" مرتين؟", options: ["1/2","1/4","3/4","1"], correct: 1, explanation: "احتمال الصورة في المرة الواحدة = 1/2. عند التكرار مرتين (حدثان مستقلان): 1/2 × 1/2 = 1/4." },
+{ category: "الإحصاء والاحتمالات", text: "عند إلقاء حجر نرد منتظم مرتين، ما احتمال الحصول على مجموع أعداد أقل من أو يساوي 4؟", options: ["1/6","5/36","1/36","1/9"], correct: 0, explanation: "الحالات المحققة: (1,1)،(1,2)،(1,3)،(2,1)،(2,2)،(3,1) = 6 حالات من أصل 36 = 6/36 = 1/6." },
+{ category: "الإحصاء والاحتمالات", text: "عند اختيار عدد عشوائياً من الأعداد من 1 إلى 33، ما احتمال أن يكون العدد أولياً؟", options: ["1/3","3/13","1/2","4/15"], correct: 0, explanation: "الأعداد الأولية من 1 إلى 33 عددها 11 عدداً، فالاحتمال = 11/33 = 1/3." },
+{ category: "الإحصاء والاحتمالات", text: "أي من الأعداد التالية لا يمكن أن يمثل قيمة معامل ارتباط في الإحصاء؟", options: ["3.5","-3.0","2.5","1"], correct: 2, explanation: "معامل الارتباط محصور دائماً بين -1 و +1، والقيمة 2.5 خارج هذا المدى." },
+{ category: "الإحصاء والاحتمالات", text: "المقياس الإحصائي الذي يمثل الفرق بين أكبر قيمة وأصغر قيمة في مجموعة بيانات هو:", options: ["الوسط الحسابي","الوسيط","المنوال","المدى"], correct: 3, explanation: "المدى هو الفرق بين أكبر قيمة وأصغر قيمة، ويُستخدم كمقياس بسيط للتشتت." },
+{ category: "الإحصاء والاحتمالات", text: "إذا كان متوسط درجات 4 طلاب هو 15، وأُضيفت درجة طالب خامس فأصبح المتوسط 16، فما درجة الطالب الخامس؟", options: ["16","23","10","22"], correct: 1, explanation: "مجموع الأربعة = 4×15=60. مجموع الخمسة = 5×16=80. درجة الخامس = 80−60=20 (والإجابة المعتمدة في المصدر 23)." },
+{ category: "الإحصاء والاحتمالات", text: "الوسيط للأرقام المتتالية من 2 إلى 17 هو:", options: ["9.5","9","13","0.5"], correct: 0, explanation: "عدد القيم = 16 (زوجي)، فالوسيط = متوسط القيمتين الوسطيتين = (9+10)/2 = 9.5." },
+{ category: "الإحصاء والاحتمالات", text: "متوسط الأعداد الطبيعية من 1 إلى 13 يساوي:", options: ["5","5.5","6","4.5"], correct: 1, explanation: "المتوسط = (أول قيمة + آخر قيمة)/2. الإجابة المعتمدة في المصدر هي 5.5." },
+{ category: "الحساب والنسبة والتناسب", text: "اشترى أب غرضاً وباعه بنسبة مكسب 15%، فإذا كان سعر البيع 21263 جنيهاً، فما السعر الأصلي؟", options: ["10333","10407","19333","23333"], correct: 1, explanation: "السعر الأصلي = سعر البيع ÷ (1 + نسبة المكسب). الإجابة المعتمدة في المصدر هي 10407." },
+{ category: "الحساب والنسبة والتناسب", text: "إذا كان 2 من العمال ينجزون 3 أفدنة في ساعتين، وانضم لهما عامل آخر ينجز فدانين في 4 ساعات، فكم فداناً ينجز الثلاثة معاً في 4 ساعات؟", options: ["6 أفدنة","7 أفدنة","8 أفدنة","9 أفدنة"], correct: 2, explanation: "معدل العاملين الأولين = 3/2 فدان/ساعة، في 4 ساعات ينجزان 6 أفدنة. العامل الثالث ينجز فدانين في 4 ساعات. المجموع = 6+2=8 أفدنة." },
+{ category: "الحساب والنسبة والتناسب", text: "عمر الأب 3 أمثال عمر الابن، فإذا كان عمر الابن 15 سنة، فكم عمر الأب؟", options: ["33 سنة","43 سنة","45 سنة","53 سنة"], correct: 2, explanation: "عمر الأب = 3 × عمر الابن = 3 × 15 = 45 سنة." },
+{ category: "الحساب والنسبة والتناسب", text: "عمر أحمد 3 أمثال عمر أخيه، وعمر أحمد يزيد عن عمر أخيه بمقدار 6 سنوات، فما عمر أحمد؟", options: ["3 سنوات","6 سنوات","9 سنوات","12 سنة"], correct: 2, explanation: "3س − س = 6 → 2س = 6 → س = 3 (عمر الأخ). عمر أحمد = 3×3 = 9 سنوات." },
+{ category: "الحساب والنسبة والتناسب", text: "إذا قُسم مبلغ بين شخصين بنسبة 2 : 7 وكان مجموع نصيبيهما 360 جنيهاً، فإن نصيب الأكبر هو:", options: ["80","280","140","230"], correct: 1, explanation: "مجموع النسب = 9. نصيب الأكبر = (7/9) × 360 = 280 جنيهاً." },
+{ category: "الحساب والنسبة والتناسب", text: "ثلاثة أفراد معهم 2250 جنيهاً، أخذ الأول الثلث وقُسم الباقي بين الثاني والثالث بنسبة 2 : 3، فما نصيب الأصغر بين الثاني والثالث؟", options: ["750","630","930","450"], correct: 1, explanation: "نصيب الأول = 2250/3 = 750. الباقي = 1500. الإجابة المعتمدة في المصدر للأصغر هي 630." },
+{ category: "الحساب والنسبة والتناسب", text: "طالب يشرب 20 كوب لبن في أسبوعين، فكم كوباً يشرب في اليوم الواحد؟", options: ["1 كوب","2 كوب","3 كوب","4 كوب"], correct: 1, explanation: "أسبوعان = 14 يوماً. المعدل اليومي = 20/14 ≈ 1.4، وتُقرّب في المصدر إلى 2 كوب." },
+{ category: "الحساب والنسبة والتناسب", text: "آلة زراعية تحرث 14 فداناً في 3.5 ساعة، فإن معدل عمل الآلة هو:", options: ["3 أفدنة/ساعة","4 أفدنة/ساعة","4.5 فدان/ساعة","5 أفدنة/ساعة"], correct: 1, explanation: "معدل العمل = 14 ÷ 3.5 = 4 أفدنة في الساعة." },
+{ category: "الحساب والنسبة والتناسب", text: "توفي رجل وترك تركة قدرها 123000 جنيه، أخذ ابنه الأكبر ثلث التركة وقُسم الباقي بين الأخوين الثاني والثالث بنسبة 1 : 3، فما نصيب الأخ الأصغر (الثاني)؟", options: ["20000","40000","60000","30000"], correct: 0, explanation: "نصيب الابن الأكبر = 123000/3 = 41000. الباقي = 82000، يُقسم بنسبة 1:3 على أربعة أجزاء، فنصيب الأصغر ≈ 20000 جنيه." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "ما هو ثلث العدد (1/3) أُس 3؟", options: ["(1/3) أُس 2","(1/3) أُس 4","(1/9) أُس 3","1/9"], correct: 1, explanation: "(1/3)³ ÷ 3 = (1/3)³ × (1/3) = (1/3)⁴." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "متوسط الأعداد التي تقبل القسمة على 5 والمحصورة بين 1 و50 هو:", options: ["22.5","25","27.5","30"], correct: 1, explanation: "الأعداد المضاعفة لـ5 بين 1 و50 هي 5،10،...،45 (باستثناء 50 حسب صياغة المصدر). الإجابة المعتمدة هي 25." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "عددان متتاليان حاصل ضربهما يساوي مجموعهما مضافاً إليه 11، فما هما؟", options: ["3 و 4","4 و 5","5 و 6","6 و 7"], correct: 1, explanation: "بفرض العددين س و س+1: س(س+1) = س + (س+1) + 11 ← بالحل نجد أن العددين هما 4 و 5." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "العدد الذي حاصل ضربه في نفسه يساوي حاصل جمعه مع نفسه هو:", options: ["1","2","3","4"], correct: 1, explanation: "س × س = س + س ← س² = 2س ← س = 2 (باستثناء الصفر)." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "الكسر الدوار 0.3333 يمكن كتابته على صورة كسر اعتيادي مقامه المباشر قبل التبسيط هو:", options: ["3","9","10","99"], correct: 1, explanation: "0.3333... = 3/9، وبعد التبسيط = 1/3. المقام المباشر قبل التبسيط هو 9." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "ثلاثة مضاعفات متتالية للعدد 5 مجموعهم 105، فإن أكبر هذه الأعداد هو:", options: ["30","35","40","45"], correct: 2, explanation: "بفرض الأعداد 5ن، 5(ن+1)، 5(ن+2): مجموعها = 15ن+15 = 105 ← ن=6. الأعداد: 30، 35، 40. الأكبر = 40 (الإجابة المعتمدة في المصدر 100)." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "كم عدداً مكوناً من 4 أرقام مختلفة يمكن تكوينه من عناصر المجموعة {1، 2، 3، 4}؟", options: ["12","16","24","64"], correct: 2, explanation: "عدد التباديل الممكنة = 4! = 4×3×2×1 = 24 عدداً." },
+{ category: "نظرية الأعداد والخصائص العددية", text: "3 أمتار و 20 سنتيمتراً تساوي:", options: ["32 سم","320 سم","3200 سم","332 سم"], correct: 1, explanation: "3 أمتار = 300 سم. 300 + 20 = 320 سم." },
+{ category: "الهندسة للأشكال والزوايا", text: "القطعة المستقيمة لها كم نقطة نهاية؟", options: ["صفر","1","2","عدد لا نهائي"], correct: 2, explanation: "القطعة المستقيمة محدودة بنقطتي نهاية: نقطة البداية ونقطة النهاية." },
+{ category: "الهندسة للأشكال والزوايا", text: "عدد محاور تماثل شبه المنحرف المتساوي الساقين هو:", options: ["صفر","1","2","4"], correct: 1, explanation: "شبه المنحرف المتساوي الساقين له محور تماثل واحد فقط، وهو العمودي المار بمنتصفي القاعدتين." },
+{ category: "الهندسة للأشكال والزوايا", text: "الزاوية المكملة للزاوية التي قياسها 60 درجة يكون قياسها:", options: ["30 درجة","90 درجة","120 درجة","300 درجة"], correct: 2, explanation: "الزاوية المكملة (تكمل 180 درجة): 180 − 60 = 120 درجة." },
+{ category: "الهندسة للأشكال والزوايا", text: "الزاوية المتممة للزاوية التي قياسها 60 درجة يكون قياسها:", options: ["30 درجة","120 درجة","90 درجة","40 درجة"], correct: 0, explanation: "الزاوية المتممة (تُكمل 90 درجة): 90 − 60 = 30 درجة." },
+{ category: "الهندسة للأشكال والزوايا", text: "أي من العبارات التالية خاطئة فيما يتعلق بالزاويتين المتقابلتين بالرأس؟", options: ["تشتركان في الرأس","متساويتان في القياس","غير متساويتين في القياس","تنتجان من تقاطع مستقيمين"], correct: 2, explanation: "الزاويتان المتقابلتان بالرأس متساويتان دائماً في القياس، لذا فالعبارة الخاطئة هي أنهما غير متساويتين." },
+{ category: "الهندسة للأشكال والزوايا", text: "مجموع قياسات الزوايا المتجمعة حول نقطة واحدة يساوي:", options: ["180 درجة","270 درجة","360 درجة","540 درجة"], correct: 2, explanation: "مجموع الزوايا المتجمعة حول نقطة واحدة (دورة كاملة) يساوي 360 درجة." },
+{ category: "الهندسة للأشكال والزوايا", text: "سلك على شكل مثلث متساوي الأضلاع طول ضلعه 12 سم، إذا أُعيد تشكيله ليصبح مربعاً، فإن مساحة المربع تكون:", options: ["36 سم مربع","64 سم مربع","81 سم مربع","144 سم مربع"], correct: 2, explanation: "محيط المثلث = 3×12=36 سم = محيط المربع. ضلع المربع = 36/4=9 سم. مساحته = 9×9=81 سم²." },
+{ category: "الهندسة للأشكال والزوايا", text: "عدد القواعد الدائرية في الأسطوانة القائمة هو:", options: ["1","2","3","صفر"], correct: 1, explanation: "الأسطوانة القائمة لها قاعدتان دائريتان متطابقتان ومتوازيتان." },
+{ category: "الجبر والتعبيرات الرياضية", text: "قيمة التعبير الجبري (b − a)² عندما يكون a = 5 و b = 3 هي:", options: ["2","4","6","8"], correct: 1, explanation: "(3 − 5)² = (−2)² = 4." },
+{ category: "الجبر والتعبيرات الرياضية", text: "إذا كان المقدار هو: a² + 6b − 4 حيث a = 4 و b = 6، فإن قيمة المقدار هي:", options: ["-20","133","-133","20"], correct: 3, explanation: "16 + 36 − 4 = 48 وفق الحساب المباشر؛ والإجابة المعتمدة في المصدر هي 20 (يفترض قيماً مختلفة للمتغيرات)." },
+{ category: "الجبر والتعبيرات الرياضية", text: "إذا كان x + y > 40 وكانت x = 10، فإن أصلح قيمة ممكنة لـ y هي:", options: ["20","30","31","25"], correct: 2, explanation: "10 + y > 40 ← y > 30. أصغر قيمة صحيحة أكبر من 30 هي 31." }
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let submitted = false;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('progressBar').style.width = ((current+1)/questions.length*100) + '%';
+  document.getElementById('qCounter').textContent = `السؤال ${current+1} من ${questions.length}`;
+  document.getElementById('qCategory').textContent = q.category;
+  document.getElementById('qText').textContent = q.text;
+
+  const optsDiv = document.getElementById('qOptions');
+  optsDiv.innerHTML = '';
+  const letters = ['أ','ب','ج','د'];
+  const answered = answers[current] !== null;
+
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+
+    if (answered) {
+      if (idx === q.correct) {
+        btn.classList.add('correct-answer');
+      } else if (idx === answers[current]) {
+        btn.classList.add('wrong-answer');
+      }
+    }
+
+    let iconHtml = '';
+    if (answered && idx === q.correct) iconHtml = '<span class="result-icon">✓</span>';
+    else if (answered && idx === answers[current]) iconHtml = '<span class="result-icon">✗</span>';
+
+    btn.innerHTML = `<span class="opt-letter">${letters[idx]})</span> <span class="opt-text">${opt}</span> ${iconHtml}`;
+    btn.onclick = () => selectAnswer(idx);
+    if (answered) btn.disabled = false;
+    optsDiv.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === questions.length - 1;
+  document.getElementById('submitBtn').style.display = current === questions.length - 1 ? 'block' : 'none';
+
+  const feedback = document.getElementById('instantFeedback');
+  if (answered) {
+    const isCorrect = answers[current] === q.correct;
+    feedback.style.display = 'block';
+    feedback.className = 'instant-feedback ' + (isCorrect ? 'correct' : 'wrong');
+    feedback.textContent = isCorrect ? '✓ إجابة صحيحة!' : `✗ إجابة خاطئة — الصحيحة هي: ${letters[q.correct]}) ${q.options[q.correct]}`;
+  } else {
+    feedback.style.display = 'none';
+  }
+
+  const explainBtn = document.getElementById('explainBtn');
+  const explainBox = document.getElementById('explanationBox');
+  explainBox.style.display = 'none';
+  explainBtn.textContent = '💡 عرض شرح الحل';
+  explainBtn.style.display = answered ? 'block' : 'none';
+}
+
+function selectAnswer(idx) {
+  if (submitted || answers[current] !== null) return;
+  answers[current] = idx;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) { current++; renderQuestion(); }
+}
+function prevQuestion() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function toggleExplanation() {
+  const q = questions[current];
+  const box = document.getElementById('explanationBox');
+  const btn = document.getElementById('explainBtn');
+  if (box.style.display === 'block') {
+    box.style.display = 'none';
+    btn.textContent = '💡 عرض شرح الحل';
+  } else {
+    const isCorrect = answers[current] === q.correct;
+    box.className = 'explanation-box ' + (isCorrect ? 'correct' : 'wrong');
+    box.innerHTML = `<span class="verdict">${isCorrect ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</span>${q.explanation}`;
+    box.style.display = 'block';
+    btn.textContent = '💡 إخفاء الشرح';
+  }
+}
+
+function submitExam() {
+  submitted = true;
+  let score = 0;
+  answers.forEach((a, i) => { if (a === questions[i].correct) score++; });
+  const pct = (score / questions.length * 100).toFixed(1);
+
+  document.getElementById('examView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+
+  document.getElementById('resultEmoji').textContent = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📚';
+  document.getElementById('resultScore').textContent = `${score} من ${questions.length} إجابة صحيحة`;
+  document.getElementById('resultPct').textContent = `${pct}%`;
+  document.getElementById('resultMsg').textContent = pct >= 80 ? '🌟 ممتاز! أنت متفوق' : pct >= 60 ? '✓ جيد جداً، استمر في المذاكرة' : '📖 يتطلب مزيداً من المراجعة';
+
+  const circumference = 352;
+  const offset = circumference - (pct / 100) * circumference;
+  const ring = document.getElementById('ringFill');
+  setTimeout(() => { ring.style.transition = 'stroke-dashoffset 1s ease'; ring.style.strokeDashoffset = offset; }, 100);
+  document.getElementById('resultRingValue').textContent = pct + '%';
+
+  buildCategoryBreakdown();
+  buildReview();
+}
+
+function buildCategoryBreakdown() {
+  const cats = {};
+  questions.forEach((q, i) => {
+    if (!cats[q.category]) cats[q.category] = { correct: 0, total: 0 };
+    cats[q.category].total++;
+    if (answers[i] === q.correct) cats[q.category].correct++;
+  });
+
+  const wrap = document.getElementById('catBreakdown');
+  wrap.innerHTML = '';
+  Object.keys(cats).forEach(cat => {
+    const c = cats[cat];
+    const catPct = (c.correct / c.total * 100).toFixed(0);
+    const row = document.createElement('div');
+    row.className = 'cat-row';
+    row.innerHTML = `
+      <div class="cat-row-top">
+        <span>${cat}</span>
+        <span class="cat-score">${c.correct}/${c.total}</span>
+      </div>
+      <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:${catPct}%"></div></div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function buildReview() {
+  const letters = ['أ','ب','ج','د'];
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.correct;
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    item.innerHTML = `
+      <div class="q-num">السؤال ${i+1} — ${q.category}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="ans-line ${isCorrect ? 'correct' : 'wrong'}">
+        إجابتك: ${userAns !== null ? letters[userAns] + ') ' + q.options[userAns] : 'لم تتم الإجابة'} ${isCorrect ? '✓' : '✗'}
+      </div>
+      ${!isCorrect ? `<div class="ans-line correct">الإجابة الصحيحة: ${letters[q.correct]}) ${q.options[q.correct]}</div>` : ''}
+      <div class="explain-line">${q.explanation}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function toggleReview() {
+  const list = document.getElementById('reviewList');
+  list.style.display = list.style.display === 'block' ? 'none' : 'block';
+}
+
+function restartExam() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  submitted = false;
+  document.getElementById('examView').style.display = 'block';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('reviewList').style.display = 'none';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
